@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Form | Luxury Stay</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <span>LuxuryStay</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Book Now</a>
+                <a href="#" class="nav-link">Rooms</a>
+                <a href="#" class="nav-link">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Book Your Perfect Stay</h1>
+                    <p>Experience luxury and comfort at its finest. Reserve your room today and create unforgettable memories.</p>
+                </div>
+            </section>
+
+            <!-- Booking Form Section -->
+            <section class="booking-section">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2><i class="fas fa-calendar-check"></i> Reservation Details</h2>
+                        <p>Fill in the details below to complete your booking</p>
+                    </div>
+
+                    <form id="bookingForm" class="booking-form" novalidate>
+                        <!-- Guest Information -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-user"></i> Guest Information
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">
+                                        First Name <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="Enter your first name as it appears on your ID">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                                    <span class="error-message" id="firstNameError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastName">
+                                        Last Name <span class="required">*</span>
+                                    </label>
+                                    <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                                    <span class="error-message" id="lastNameError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">
+                                        Email Address <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="We'll send your booking confirmation here">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                                    <span class="error-message" id="emailError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">
+                                        Phone Number <span class="required">*</span>
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" required>
+                                    <span class="error-message" id="phoneError"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stay Details -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-bed"></i> Stay Details
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="checkIn">
+                                        Check-in Date <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="Check-in time is 3:00 PM">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <input type="date" id="checkIn" name="checkIn" required>
+                                    <span class="error-message" id="checkInError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="checkOut">
+                                        Check-out Date <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="Check-out time is 11:00 AM">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <input type="date" id="checkOut" name="checkOut" required>
+                                    <span class="error-message" id="checkOutError"></span>
+                                </div>
+                            </div>
+
+                            <!-- Stay Duration Display -->
+                            <div class="stay-duration" id="stayDuration" style="display: none;">
+                                <i class="fas fa-moon"></i>
+                                <span id="nightsCount">0 nights</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="roomType">
+                                        Room Type <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="Choose the room type that best suits your needs">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <select id="roomType" name="roomType" required>
+                                        <option value="">Select Room Type</option>
+                                        <option value="single">Single Room - $99/night</option>
+                                        <option value="double">Double Room - $149/night</option>
+                                        <option value="deluxe">Deluxe Room - $199/night</option>
+                                        <option value="suite">Executive Suite - $299/night</option>
+                                        <option value="penthouse">Penthouse Suite - $499/night</option>
+                                    </select>
+                                    <span class="error-message" id="roomTypeError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="rooms">
+                                        Number of Rooms <span class="required">*</span>
+                                    </label>
+                                    <select id="rooms" name="rooms" required>
+                                        <option value="1">1 Room</option>
+                                        <option value="2">2 Rooms</option>
+                                        <option value="3">3 Rooms</option>
+                                        <option value="4">4 Rooms</option>
+                                        <option value="5">5 Rooms</option>
+                                    </select>
+                                    <span class="error-message" id="roomsError"></span>
+                                </div>
+                            </div>
+
+                            <!-- Room Description -->
+                            <div class="room-description" id="roomDescription" style="display: none;">
+                                <div class="room-info">
+                                    <h4 id="roomTitle"></h4>
+                                    <p id="roomDetails"></p>
+                                    <ul id="roomAmenities"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Guest Count -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-users"></i> Guest Count
+                            </h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adults">
+                                        Adults <span class="required">*</span>
+                                        <span class="tooltip" data-tooltip="Guests aged 18 and above">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <div class="number-input">
+                                        <button type="button" class="number-btn minus" data-target="adults">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" id="adults" name="adults" value="1" min="1" max="10" required>
+                                        <button type="button" class="number-btn plus" data-target="adults">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <span class="error-message" id="adultsError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="children">
+                                        Children
+                                        <span class="tooltip" data-tooltip="Guests aged 0-17 years">
+                                            <i class="fas fa-info-circle"></i>
+                                        </span>
+                                    </label>
+                                    <div class="number-input">
+                                        <button type="button" class="number-btn minus" data-target="children">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" id="children" name="children" value="0" min="0" max="10">
+                                        <button type="button" class="number-btn plus" data-target="children">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="guest-summary" id="guestSummary">
+                                <i class="fas fa-users"></i>
+                                <span id="totalGuests">Total: 1 guest</span>
+                            </div>
+                        </div>
+
+                        <!-- Special Requests -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <i class="fas fa-concierge-bell"></i> Special Requests
+                            </h3>
+
+                            <div class="form-group full-width">
+                                <label for="specialRequests">
+                                    Special Requests (Optional)
+                                    <span class="tooltip" data-tooltip="Let us know if you have any special requirements">
+                                        <i class="fas fa-info-circle"></i>
+                                    </span>
+                                </label>
+                                <textarea id="specialRequests" name="specialRequests" rows="4" 
+                                    placeholder="E.g., Early check-in, late check-out, dietary requirements, accessibility needs, room preferences..."></textarea>
+                                <span class="char-count"><span id="charCount">0</span>/500 characters</span>
+                            </div>
+
+                            <!-- Quick Options -->
+                            <div class="quick-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="earlyCheckin" value="early-checkin">
+                                    <span class="checkmark"></span>
+                                    Early Check-in (Subject to availability)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="lateCheckout" value="late-checkout">
+                                    <span class="checkmark"></span>
+                                    Late Check-out (Subject to availability)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="airportTransfer" value="airport-transfer">
+                                    <span class="checkmark"></span>
+                                    Airport Transfer (+$50)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="breakfast" value="breakfast">
+                                    <span class="checkmark"></span>
+                                    Include Breakfast (+$25/person/day)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="price-summary" id="priceSummary" style="display: none;">
+                            <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+                            <div class="price-details">
+                                <div class="price-row">
+                                    <span>Room Rate:</span>
+                                    <span id="roomRate">$0</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Number of Nights:</span>
+                                    <span id="numNights">0</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Number of Rooms:</span>
+                                    <span id="numRooms">1</span>
+                                </div>
+                                <div class="price-row" id="extrasRow" style="display: none;">
+                                    <span>Extras:</span>
+                                    <span id="extrasTotal">$0</span>
+                                </div>
+                                <div class="price-row total">
+                                    <span>Estimated Total:</span>
+                                    <span id="totalPrice">$0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="form-group terms">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" class="link">Terms & Conditions</a> and <a href="#" class="link">Privacy Policy</a> <span class="required">*</span>
+                            </label>
+                            <span class="error-message" id="termsError"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-undo"></i> Reset Form
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-check-circle"></i> Complete Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Success Modal -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="modal-icon success">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Thank you for your reservation. A confirmation email has been sent to <span id="confirmEmail"></span></p>
+                <div class="booking-reference">
+                    <span>Booking Reference:</span>
+                    <strong id="bookingRef"></strong>
+                </div>
+                <div class="booking-details-modal">
+                    <div class="detail-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="modalDates"></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-bed"></i>
+                        <span id="modalRoom"></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-users"></i>
+                        <span id="modalGuests"></span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="closeModal">
+                    <i class="fas fa-home"></i> Back to Home
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-hotel"></i> LuxuryStay</h4>
+                    <p>Experience world-class hospitality and comfort.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@luxurystay.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LuxuryStay Hotel. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Processing your booking...</p>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
