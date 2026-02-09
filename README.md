@@ -44,8 +44,5 @@ A responsive and interactive hotel booking form built with HTML5, CSS3, and Java
 - ✅ Success modal on submission
 - ✅ Loading overlay
 
-## 🚀 Live Demo
-
-[View Live Demo](https://your-username.github.io/hotel-booking-form)
 
 ## 📁 Project Structure
